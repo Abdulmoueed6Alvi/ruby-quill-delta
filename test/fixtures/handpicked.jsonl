@@ -1,0 +1,61 @@
+{"op":"compose","a":[{"insert":"Hello"}],"b":[{"retain":5},{"insert":" world"}]}
+{"op":"compose","a":[{"insert":"Hello"}],"b":[{"retain":2,"attributes":{"bold":true}}]}
+{"op":"compose","a":[{"insert":"ab","attributes":{"bold":true}}],"b":[{"retain":1,"attributes":{"bold":null}}]}
+{"op":"compose","a":[{"retain":3,"attributes":{"bold":true}}],"b":[{"retain":3,"attributes":{"bold":null}}]}
+{"op":"compose","a":[{"insert":"abc"}],"b":[{"delete":1},{"retain":1},{"delete":1}]}
+{"op":"compose","a":[{"delete":1}],"b":[{"insert":"x"}]}
+{"op":"compose","a":[{"insert":{"image":"a.png"}}],"b":[{"retain":1,"attributes":{"alt":"A"}}]}
+{"op":"compose","a":[{"insert":{"delta":[{"insert":"cell\n"}]}}],"b":[{"retain":{"delta":[{"retain":4,"attributes":{"bold":true}}]}}]}
+{"op":"compose","a":[{"retain":{"delta":[{"insert":"x"}]}}],"b":[{"retain":{"delta":[{"delete":1}]}}]}
+{"op":"compose","a":[{"insert":"a"}],"b":[{"retain":{"image":[{"insert":"x"}]}}]}
+{"op":"compose","a":[{"insert":"😀b"}],"b":[{"retain":1},{"insert":"x"}]}
+{"op":"compose","a":[{"insert":"ab","attributes":null}],"b":[{"retain":1,"attributes":{"x":1}}]}
+{"op":"compose","a":[{"insert":"ab","attributes":{}}],"b":[{"retain":1}]}
+{"op":"transform","a":[{"insert":"A"}],"b":[{"insert":"B"}],"priority":true}
+{"op":"transform","a":[{"insert":"A"}],"b":[{"insert":"B"}],"priority":false}
+{"op":"transform","a":[{"delete":3}],"b":[{"retain":1},{"insert":"x"}],"priority":false}
+{"op":"transform","a":[{"retain":2,"attributes":{"bold":true}}],"b":[{"retain":2,"attributes":{"bold":null,"i":true}}],"priority":true}
+{"op":"transform","a":[{"retain":{"delta":[{"insert":"a"}]}}],"b":[{"retain":{"delta":[{"insert":"b"}]}}],"priority":true}
+{"op":"transform","a":[{"retain":{}}],"b":[{"retain":{}}],"priority":true}
+{"op":"transformPosition","a":[{"retain":5},{"insert":"x"}],"index":5,"priority":true}
+{"op":"transformPosition","a":[{"retain":5},{"insert":"x"}],"index":5,"priority":false}
+{"op":"transformPosition","a":[{"delete":10}],"index":4,"priority":false}
+{"op":"diff","a":[{"insert":"Hello world\n"}],"b":[{"insert":"Hello there world\n"}]}
+{"op":"diff","a":[{"insert":"abc"}],"b":[{"insert":"abc","attributes":{"bold":true}}]}
+{"op":"diff","a":[{"insert":"a"},{"insert":{"image":"x"}}],"b":[{"insert":"a"},{"insert":{"image":"y"}}]}
+{"op":"diff","a":[{"insert":"xxx"}],"b":[{"insert":"xx"}],"cursor":1}
+{"op":"diff","a":[{"insert":"xxx"}],"b":[{"insert":"xx"}],"cursor":3}
+{"op":"diff","a":[{"insert":"abc😀"}],"b":[{"insert":"ab😀"}]}
+{"op":"diff","a":[{"insert":"😀"}],"b":[{"insert":"😁"}]}
+{"op":"diff","a":[{"retain":1}],"b":[{"insert":"a"}]}
+{"op":"diff","a":[{"insert":"a"}],"b":[{"delete":1}]}
+{"op":"diff","a":[{"insert":"hello world"}],"b":[{"insert":"hello wonderful world"}],"cursor":{"oldRange":{"index":8,"length":0},"newRange":{"index":18,"length":0}}}
+{"op":"diff","a":[{"insert":"abcdef"}],"b":[{"insert":"abXef"}],"cursor":{"oldRange":{"index":2,"length":2},"newRange":{"index":3,"length":0}}}
+{"op":"invert","a":[{"retain":1},{"delete":2},{"insert":"z"}],"b":[{"insert":"abcd","attributes":{"b":1}}]}
+{"op":"invert","a":[{"retain":2,"attributes":{"bold":true,"color":null}}],"b":[{"insert":"ab","attributes":{"color":"red"}}]}
+{"op":"invert","a":[{"retain":{"delta":[{"delete":1}]}}],"b":[{"insert":{"delta":[{"insert":"cell\n"}]}}]}
+{"op":"invert","a":[{"retain":{"delta":[{"delete":1}]}}],"b":[{"insert":"x"}]}
+{"op":"slice","a":[{"insert":"😀abc"},{"insert":{"image":"a"}}],"start":1,"end":4}
+{"op":"slice","a":[{"insert":"abc"}],"start":2}
+{"op":"concat","a":[{"insert":"ab","attributes":{"b":true}}],"b":[{"insert":"c","attributes":{"b":true}},{"insert":"d"}]}
+{"op":"length","a":[{"insert":"a😀"},{"retain":3},{"delete":2},{"insert":{"x":1}}]}
+{"op":"chop","a":[{"insert":"a"},{"retain":3}]}
+{"op":"chop","a":[{"insert":"a"},{"retain":3,"attributes":{}}]}
+{"op":"eachLine","a":[{"insert":"a\nb","attributes":{"x":1}},{"insert":"\n","attributes":{"h":1}},{"insert":{"img":1}},{"insert":"c"}]}
+{"op":"eachLine","a":[{"insert":"a\nb\nc\n"}],"stop":1}
+{"op":"eachLine","a":[{"insert":"a\n"},{"retain":1},{"insert":"b\n"}]}
+{"op":"eachLine","a":[{"insert":"a😀b😀"}],"newline":"😀"}
+{"op":"build","calls":[["insert","a"],["delete",1],["insert","b"],["delete",2],["insert","c",{"x":1}]]}
+{"op":"build","calls":[["retain",2,{"bold":null}],["retain",1,{"bold":null}],["insert",""],["delete",0]]}
+{"op":"build","calls":[["insert","\ud83d"],["insert","\ude00"]]}
+{"op":"attr","fn":"compose","args":[{"a":1,"b":2},{"b":null,"c":3},false]}
+{"op":"attr","fn":"compose","args":[{"a":1},{"b":null},true]}
+{"op":"attr","fn":"compose","args":[{"a":1},null,true]}
+{"op":"attr","fn":"diff","args":[{"a":1,"b":{"x":1}},{"b":{"x":1},"c":2}]}
+{"op":"attr","fn":"invert","args":[{"a":1,"b":null},{"b":2,"c":3}]}
+{"op":"attr","fn":"transform","args":[{"a":1},{"a":2,"b":3},true]}
+{"op":"attr","fn":"transform","args":["__undefined__",{"a":2},true]}
+{"op":"attr","fn":"compose","args":[{"10":1,"b":2},{"2":3},false]}
+{"op":"fastDiff","a":"The cat sat.","b":"The bat sat on it.","cleanup":true}
+{"op":"fastDiff","a":"abc😀","b":"ab😁","cleanup":false}
+{"op":"fastDiff","a":"😀","b":"\ud83d \ude00","cleanup":true}
