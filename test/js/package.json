@@ -1,0 +1,8 @@
+{
+  "name": "quill-delta-ruby-compat",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "quill-delta": "5.1.0"
+  }
+}
